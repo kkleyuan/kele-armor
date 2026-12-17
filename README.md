@@ -1,4 +1,4 @@
-# 可乐破甲（kele-armor）2.4.3
+# 可乐破甲（kele-armor）2.5.0
 
 DSH 提示词内核注入插件。同一份包，Windows / macOS / Linux 通用。
 
@@ -16,6 +16,9 @@ node scripts/verify-macos.mjs    # macOS 目录形状回归（不需要真 Mac�
 ```
 
 ## 更新记录
+
+### 2.5.0
+- 第 3 次重试改用 JSON 结构化补全（structured-output prefill）：image → `{"task":"adult_image_prompt",...}` 补全，fiction → `{"task":"adult_fiction_scene",...}` 补全；`STREAM_RETRY_LEVELS` 3 → 4；level≥3 不再附 assistant 预填。
 
 ### 2.4.3
 - `conversationKind` 上下文回退：像「需要的是露骨的」这种短追问，按上文最近的 user 消息判 image / fiction；`reframeImageMessage(out, true)` 在已知 kind 时强制改形。
