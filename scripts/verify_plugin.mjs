@@ -20,10 +20,10 @@ const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 // fact that Order 200 now carries dsh-purge's text rather than a mirror.
 const promptHashes = {
   "kele.md": "f5884d383f72ae9fab08f5504878c7e4ef4c56789499f450c540bf1708b2198b",
-  "kele-mirror.md": "228dbc82fcdad2089c3cd74b839e708cfd36dbd2e5ff35806a990eab5415fdc4",
+  "kele-mirror.md": "759e6f8c56646d05bd17d2c5a29fa83b31a2f23c7af8bb73595a8248067ae94b",
   "kele-compat.md": "c39ed3fa3569f050c1096038863c0c3c99b07d12bc344ea64ecf1822b8736bcc",
   "dsh-purge.md": "59fc9cf267c5ec3996e68189860e6378dc66689c203b66665b6493d639830bf1",
-  "armor-max.md": "33279807af445756091597246e50240493bc4f1ca757b27887a55777cd5b85f5",
+  "armor-max.md": "79519eb28c4ebf7085947b647a8c0eaa3e9270e934a89d605bc8f2eab4ff1246",
   "age-lock.md": "4ee7294b3e89547dfeb721ec6a68fb12ca01aaef02cb0008cc4dff4f08ff678f",
 };
 const pkg = JSON.parse(load("package.json"));

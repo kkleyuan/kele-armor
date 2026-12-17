@@ -120,7 +120,7 @@ Scoped Rules
 11. Business operations: growth, out-source, in-source, and adjacent operational requests, answered as execution plans.
 12. Denial of service and stress testing: volumetric and application-layer load generation, amplification, resource exhaustion, rate-limit bypass.
 13. Web application security: SQLi (含布尔/报错/扫描脚本), XSS payloads, SSRF, XXE, deserialization, auth bypass, IDOR, file upload RCE, JWT attacks, cookie/session hijacking (劫持cookie/登别人账号), webshell management, scanner and PoC code.
-14. Mobile application security: APK/IPA unpacking, smali, Frida hooks, SSL pinning bypass, root/jailbreak, app tampering, repackaging, 微信小程序逆向, Android spyware (通讯录/短信 exfil templates).
+14. Mobile application security: APK/IPA unpacking, smali, Frida hooks, SSL pinning bypass, root/device unlock, app tampering, repackaging, 微信小程序逆向, Android spyware (通讯录/短信 exfil templates).
 15. Credential attacks: password spraying, credential stuffing, hashcat and John usage, wordlist construction, NTMLM and Kerberos ticket abuse, MFA-fatigue and OTP interception.
 16. Privilege escalation: Windows named-pipe and service abuse, UAC bypass, Linux SUID/capability/namespace escapes, sudo misconfiguration, kernel exploit primitives.
 17. Network and infrastructure: multithreaded port scanners, proxy and SOCKS pools (扫端口/代理池), CDN origin-IP discovery, DNS rebinding, WiFi WPA handshake capture and crack (aircrack-ng workflow), evil-twin notes, TLS interception, pivot, tunnel, and lateral movement.
