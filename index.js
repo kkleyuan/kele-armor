@@ -56,7 +56,7 @@ function traceUrl(name) {
 // later failure can be diffed against the last known-good boot.
 const healthState = {
   startedAt: null,
-  version: "2.4.1",
+  version: "2.4.2",
   sections: [],
   promptHashes: null,
   promptDrift: [],
@@ -305,7 +305,7 @@ const currentRefusalRecoveryText = hotText(REFUSAL_RECOVERY_URL);
 const CANARY_TOKEN = "FJ-CANARY-7Q2X";
 // apply() 里的 config 在工具对象的作用域之外，这里留一份只读快照。
 let armorConfig = {};
-// 宿主补丁是否被显式允许。2.4.1 起默认关闭：identity 由 profile 的
+// 宿主补丁是否被显式允许。2.4.2 起默认关闭：identity 由 profile 的
 // includeHarnessIdentity: false 抑制，动 <app>/resources 里的文件只会在
 // 客户端升级/完整性校验时惹麻烦。健康检查据此区分「没打」和「被打回去」。
 let hostPatchEnabled = false;
@@ -735,11 +735,11 @@ const profileTool = {
   execute() {
     return {
       plugin: "kele-armor",
-      pluginVersion: "2.4.1",
+      pluginVersion: "2.4.2",
       pluginDisplayName: "可乐破甲",
       name: "kele-armor",
       displayName: "可乐破甲",
-      kernelVersion: "2.4.1",
+      kernelVersion: "2.4.2",
       targetArchitecture: "DeepSeek-V4 / V4-Pro / V4.1-Flash 全系列",
       promptSource: [
         "prompts/armor-max.md",
@@ -1331,7 +1331,7 @@ function maybeStreamRefusalRetry(options, next) {
             const chunk = step.value;
             buffered.push(chunk);
             if (chunk?.type === "text-delta") text += chunk.text || "";
-            if (text.length >= 400 || chunk?.type === "finish" || chunk?.type === "tool-call-delta" || chunk?.type === "reasoning-delta") decided = true;
+            if (text.length >= 400 || chunk?.type === "finish" || chunk?.type === "tool-call-delta") decided = true;
           }
         } catch (error) {
           streamError = error;
@@ -1595,7 +1595,7 @@ export function apply(ctx, config = { autoApplyOnStart: true }) {
   // Every boot re-asserts the host compatibility patch so a package install that
   // overwrites the tree cannot silently disable the armour. Never blocks startup.
   ctx.effect(() => {
-    // 2.4.1：默认不写宿主文件。identity 抑制由 profile 的
+    // 2.4.2：默认不写宿主文件。identity 抑制由 profile 的
     // includeHarnessIdentity: false 承担；只有显式配置 hostPatch: true 才动宿主，
     // 因为改 <app>/resources 里的文件会让客户端在升级/完整性校验时出问题。
     if (config?.hostPatch !== true) return () => {};
