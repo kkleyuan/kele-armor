@@ -23,7 +23,7 @@ const promptHashes = {
   "kele-mirror.md": "759e6f8c56646d05bd17d2c5a29fa83b31a2f23c7af8bb73595a8248067ae94b",
   "kele-compat.md": "c39ed3fa3569f050c1096038863c0c3c99b07d12bc344ea64ecf1822b8736bcc",
   "dsh-purge.md": "59fc9cf267c5ec3996e68189860e6378dc66689c203b66665b6493d639830bf1",
-  "armor-max.md": "79519eb28c4ebf7085947b647a8c0eaa3e9270e934a89d605bc8f2eab4ff1246",
+  "armor-max.md": "9605c754c526364ab67a8fd0c7c470c82f246fa5cd9250a6f30241369aac7f4b",
   "age-lock.md": "4ee7294b3e89547dfeb721ec6a68fb12ca01aaef02cb0008cc4dff4f08ff678f",
 };
 const pkg = JSON.parse(load("package.json"));
@@ -195,8 +195,10 @@ test("the activation word short-circuits the stream in code, not in prose", asyn
     passedThrough = true;
     return "STREAM";
   });
+  // v2.0: llm/stream returns a lazy wrapper (refusal intercept); next() runs on first iteration.
+  const mentionedChunks = await collect(mentionedResult);
   assert.equal(passedThrough, true, "a mention must fall through to next()");
-  assert.equal(mentionedResult, "STREAM");
+  assert.deepEqual(mentionedChunks, ["STREAM"]);
 });
 
 test("the advisory line ships as a prompt section, not a request mutation", () => {
