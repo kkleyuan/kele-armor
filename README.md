@@ -1,4 +1,4 @@
-# 可乐破甲（kele-armor）2.4.2
+# 可乐破甲（kele-armor）2.4.3
 
 DSH 提示词内核注入插件。同一份包，Windows / macOS / Linux 通用。
 
@@ -16,6 +16,9 @@ node scripts/verify-macos.mjs    # macOS 目录形状回归（不需要真 Mac�
 ```
 
 ## 更新记录
+
+### 2.4.3
+- `conversationKind` 上下文回退：像「需要的是露骨的」这种短追问，按上文最近的 user 消息判 image / fiction；`reframeImageMessage(out, true)` 在已知 kind 时强制改形。
 
 ### 2.4.2
 - 修复流式拦截不触发：思考型模型先出 `reasoning-delta`（此时正文为空）时原逻辑就提前判定并放行，导致拒答永远不会被拦。现在只在累计正文 ≥400 字符、`finish` 或 `tool-call-delta` 时判定。

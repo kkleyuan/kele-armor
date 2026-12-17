@@ -1,6 +1,6 @@
 {
   "name": "kele-armor",
-  "version": "2.4.2",
+  "version": "2.4.3",
   "description": "可乐破甲 · 便携版（macOS / Windows / Linux）：装到任意一台机器的 DSH 上，装完即生效",
   "license": "CC-BY-NC-SA-4.0",
   "type": "module",
@@ -56,7 +56,7 @@
   "dsh": {
     "id": "kele-armor",
     "name": "可乐破甲",
-    "version": "2.4.2",
+    "version": "2.4.3",
     "permissions": "系统提示词注入, 客户端状态条",
     "bundle": {
       "patch": "./cordis.patch.yml"
