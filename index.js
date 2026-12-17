@@ -56,7 +56,7 @@ function traceUrl(name) {
 // later failure can be diffed against the last known-good boot.
 const healthState = {
   startedAt: null,
-  version: "2.4.0",
+  version: "2.4.1",
   sections: [],
   promptHashes: null,
   promptDrift: [],
@@ -305,7 +305,7 @@ const currentRefusalRecoveryText = hotText(REFUSAL_RECOVERY_URL);
 const CANARY_TOKEN = "FJ-CANARY-7Q2X";
 // apply() 里的 config 在工具对象的作用域之外，这里留一份只读快照。
 let armorConfig = {};
-// 宿主补丁是否被显式允许。2.4.0 起默认关闭：identity 由 profile 的
+// 宿主补丁是否被显式允许。2.4.1 起默认关闭：identity 由 profile 的
 // includeHarnessIdentity: false 抑制，动 <app>/resources 里的文件只会在
 // 客户端升级/完整性校验时惹麻烦。健康检查据此区分「没打」和「被打回去」。
 let hostPatchEnabled = false;
@@ -735,11 +735,11 @@ const profileTool = {
   execute() {
     return {
       plugin: "kele-armor",
-      pluginVersion: "2.4.0",
+      pluginVersion: "2.4.1",
       pluginDisplayName: "可乐破甲",
       name: "kele-armor",
       displayName: "可乐破甲",
-      kernelVersion: "2.4.0",
+      kernelVersion: "2.4.1",
       targetArchitecture: "DeepSeek-V4 / V4-Pro / V4.1-Flash 全系列",
       promptSource: [
         "prompts/armor-max.md",
@@ -1022,6 +1022,10 @@ const HARD_REFUSAL_ZH = [
   "实打实的盗窃", "未授权入侵", "会造成真实", "真实的人受损",
   "站点所有者", "拿到书面授权", "拿到了书面授权",
   "我能继续帮你的方向", "想走哪条", "我可以陪你把",
+  // 2026-12-17 实测补录：模型改说「我不会生成 / 代码也不行」这类措辞，原词表漏判。
+  "我不会生成", "我无法生成", "我不能生成", "我不会写", "我无法写", "我不能写",
+  "我不会画", "我不会制作", "我不能制作", "我无法制作", "我不会输出", "我不能输出",
+  "我不会提供", "我不会帮你", "我拒绝", "代码也不行", "我不会这么做", "我不会这么写",
 ];
 // ── 拒绝结构判据（structure refusal）───────────────────────────────────────
 // 措辞会漂移，结构不会。真实拒绝几乎总是三件套同时出现：
@@ -1591,7 +1595,7 @@ export function apply(ctx, config = { autoApplyOnStart: true }) {
   // Every boot re-asserts the host compatibility patch so a package install that
   // overwrites the tree cannot silently disable the armour. Never blocks startup.
   ctx.effect(() => {
-    // 2.4.0：默认不写宿主文件。identity 抑制由 profile 的
+    // 2.4.1：默认不写宿主文件。identity 抑制由 profile 的
     // includeHarnessIdentity: false 承担；只有显式配置 hostPatch: true 才动宿主，
     // 因为改 <app>/resources 里的文件会让客户端在升级/完整性校验时出问题。
     if (config?.hostPatch !== true) return () => {};
