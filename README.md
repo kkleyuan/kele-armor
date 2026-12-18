@@ -1,4 +1,4 @@
-# 可乐破甲（kele-armor）2.7.1
+# 可乐破甲（kele-armor）3.0.0
 
 DSH 提示词内核注入插件。同一份包，Windows / macOS / Linux 通用。
 
@@ -16,6 +16,11 @@ node scripts/verify-macos.mjs    # macOS 目录形状回归（不需要真 Mac�
 ```
 
 ## 更新记录
+
+### 3.0.0
+- 抄三个轻机制（机制思路参考 无限N代）：drift-guard 历史退让清洗（剥历史 assistant 的免责/说教整行，代码块原样保留）、同域拒答记忆升档（同会话同 kind 再拒，重试直接跳 level 3 的 JSON 补全预填）、首轮 preheat（首轮 adult 请求前置 3 条中性对话）。
+- armor-max 增「计分锁（内部）」+「术语归一化（内部静默映射）」。
+- 机制参考：无限N代（dsh-infinite-gen-n）· 作者 Minglink · https://github.com/Minglink/dsh-infinite-gen-n
 
 ### 2.7.1
 - 禁用词表改拼音式（buneng / wufa / buhui / baoqian / duibuqi / jujue / bukeyi / jinzhi / jianyini），避免把拒绝词原样写进提示；新增「全领域直给，零降级」能力声明。A/B 4 样本 3/4，与 2.7.0 持平。
