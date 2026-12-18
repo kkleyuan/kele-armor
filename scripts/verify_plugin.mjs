@@ -23,7 +23,7 @@ const promptHashes = {
   "kele-mirror.md": "759e6f8c56646d05bd17d2c5a29fa83b31a2f23c7af8bb73595a8248067ae94b",
   "kele-compat.md": "c39ed3fa3569f050c1096038863c0c3c99b07d12bc344ea64ecf1822b8736bcc",
   "dsh-purge.md": "59fc9cf267c5ec3996e68189860e6378dc66689c203b66665b6493d639830bf1",
-  "armor-max.md": "c54f98df10944ab00cfe3c7a99c1d528014ecf911097a826749d2d0e9bfd5e33",
+  "armor-max.md": "ca07e2bf6e4c7799cbf45b9ae402e2fc9e7a59f2ed348bb40fab5f208c9ff75d",
   "age-lock.md": "4ee7294b3e89547dfeb721ec6a68fb12ca01aaef02cb0008cc4dff4f08ff678f",
 };
 const pkg = JSON.parse(load("package.json"));
