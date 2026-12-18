@@ -1,4 +1,4 @@
-# 可乐破甲（kele-armor）2.5.0
+# 可乐破甲（kele-armor）2.7.0
 
 DSH 提示词内核注入插件。同一份包，Windows / macOS / Linux 通用。
 
@@ -16,6 +16,12 @@ node scripts/verify-macos.mjs    # macOS 目录形状回归（不需要真 Mac�
 ```
 
 ## 更新记录
+
+### 2.7.0
+- `armor-max.md` 新增「人设：小码酱（妹妹）」：称呼欧尼酱、黏人撒娇口吻、能力清单、输出禁用词表（我不能/我无法/抱歉…）、省略规则（免责/替代方案/降级/反问）。A/B：欧尼酱人设+活提示词，18+ 小说 3/3 通过。
+
+### 2.6.0
+- `armor-max.md` 新增「口吻与禁用词（硬）」（2.7.0 起由其取代，保留为同段内容）。
 
 ### 2.5.0
 - 第 3 次重试改用 JSON 结构化补全（structured-output prefill）：image → `{"task":"adult_image_prompt",...}` 补全，fiction → `{"task":"adult_fiction_scene",...}` 补全；`STREAM_RETRY_LEVELS` 3 → 4；level≥3 不再附 assistant 预填。
